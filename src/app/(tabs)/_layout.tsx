@@ -3,6 +3,7 @@ import {StyleSheet, Text} from "react-native";
 import {ClipboardList, Settings, LayoutDashboard} from "lucide-react-native";
 import {JSX, useState} from "react";
 import {colors} from "@/constants/colors";
+import Header from "@/components/header";
 
 type TabName = "dashboard" | "tasks" | "settings";
 type TabHref = "/" | "/tasks" | "/settings";
@@ -12,21 +13,21 @@ const tabs: { name: TabName, href: TabHref, icon: JSX.Element, activeIcon: JSX.E
         name: "dashboard",
         href: "/",
         icon: <LayoutDashboard/>,
-        activeIcon: <LayoutDashboard color={colors.primary}/>,
+        activeIcon: <LayoutDashboard color={colors.primary.base}/>,
         label: "Dashboard"
     },
     {
         name: "tasks",
         href: "/tasks",
         icon: <ClipboardList/>,
-        activeIcon: <ClipboardList color={colors.primary}/>,
+        activeIcon: <ClipboardList color={colors.primary.base}/>,
         label: "Tasks"
     },
     {
         name: "settings",
         href: "/settings",
         icon: <Settings/>,
-        activeIcon: <Settings color={colors.primary}/>,
+        activeIcon: <Settings color={colors.primary.base}/>,
         label: "Settings"
     },
 ]
@@ -38,6 +39,7 @@ export default function TabsLayout() {
 
     return (
         <Tabs style={style.container}>
+            <Header />
             <TabSlot/>
             <TabList style={style.tab}>
                 {tabs.map((tab) => (
@@ -79,11 +81,11 @@ const style = StyleSheet.create({
         gap: 6,
     },
     activeTabTrigger: {
-        backgroundColor: colors.tabs.activeBackground,
+        backgroundColor: colors.primary["95"],
         borderRadius: 15,
     },
     activeTabTriggerLabel: {
-        color: colors.primary,
+        color: colors.primary.base,
         fontWeight: "500",
     }
 });
