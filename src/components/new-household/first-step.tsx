@@ -33,7 +33,7 @@ export default function NewHouseholdFirstStep({ control, onNext }: NewHouseholdF
                 <Image source="https://picsum.photos/1280/720" style={style.image} />
             </View>
             <View style={style.bottomContainer}>
-                <TouchableOpacity style={[style.nextButton, { backgroundColor: colors.primary.base }]} activeOpacity={.8} onPress={onNext}>
+                <TouchableOpacity style={[style.nextButton, { backgroundColor: colors.primary["500"] }]} activeOpacity={.8} onPress={onNext}>
                     <Text style={style.nextButtonText}>Suivant</Text>
                     <ArrowRight size={24} color="white" />
                 </TouchableOpacity>
@@ -53,10 +53,10 @@ const style = StyleSheet.create({
     },
     subtitle: {
         fontSize: 18,
-        color: colors.neutral["20"]
+        color: colors.neutral["900"]
     },
     formContainer: {
-        backgroundColor: colors.neutral["95"],
+        backgroundColor: colors.neutral["50"],
         padding: 25,
         borderRadius: 16,
         marginTop: 20
@@ -100,7 +100,7 @@ const style = StyleSheet.create({
     },
     bottomText: {
         fontSize: 12,
-        color: colors.neutral["20"],
+        color: colors.neutral["900"],
         textAlign: 'center'
     }
 });

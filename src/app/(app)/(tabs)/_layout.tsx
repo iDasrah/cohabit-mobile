@@ -13,21 +13,21 @@ const tabs: { name: TabName, href: TabHref, icon: JSX.Element, activeIcon: JSX.E
         name: "dashboard",
         href: "/",
         icon: <LayoutDashboard/>,
-        activeIcon: <LayoutDashboard color={colors.primary.base}/>,
+        activeIcon: <LayoutDashboard color={colors.primary["700"]}/>,
         label: "Dashboard"
     },
     {
         name: "tasks",
         href: "/tasks",
         icon: <ClipboardList/>,
-        activeIcon: <ClipboardList color={colors.primary.base}/>,
+        activeIcon: <ClipboardList color={colors.primary["700"]}/>,
         label: "Tasks"
     },
     {
         name: "settings",
         href: "/settings",
         icon: <Settings/>,
-        activeIcon: <Settings color={colors.primary.base}/>,
+        activeIcon: <Settings color={colors.primary["700"]}/>,
         label: "Settings"
     },
 ]
@@ -62,16 +62,24 @@ export default function TabsLayout() {
 const style = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: colors.background,
+        backgroundColor: colors.neutral["500"],
     },
     tab: {
-        backgroundColor: "white",
+        backgroundColor: colors.neutral["50"],
         margin: 10,
         borderRadius: 25,
         paddingVertical: 10,
         paddingHorizontal: 10,
         width: "80%",
         alignSelf: "center",
+            shadowColor: "#000",
+            shadowOffset: {
+                width: 0,
+                height: 1,
+            },
+            shadowOpacity: 0.1,
+            shadowRadius: 1,
+            elevation: 5,
     },
     tabTrigger: {
         padding: 10,
@@ -81,11 +89,11 @@ const style = StyleSheet.create({
         gap: 6,
     },
     activeTabTrigger: {
-        backgroundColor: colors.primary["95"],
+        backgroundColor: colors.primary["100"],
         borderRadius: 15,
     },
     activeTabTriggerLabel: {
-        color: colors.primary.base,
+        color: colors.primary["700"],
         fontWeight: "500",
     }
 });

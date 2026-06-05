@@ -13,7 +13,7 @@ export default function Header() {
               <Text style={style.appLogo}>Cohabit</Text>
           </View>
           <View style={[style.group, {gap: 4}, style.modeBadge]}>
-              <BadgeCheck color={colors.secondary["95"]} fill={colors.secondary["50"]} />
+              <BadgeCheck color={colors.secondary["100"]} fill={colors.secondary["500"]} />
               <Text style={style.badgeLabel}>Mode Confiance</Text>
           </View>
       </View>
@@ -22,7 +22,6 @@ export default function Header() {
 
 const style = StyleSheet.create({
     container: {
-        backgroundColor: colors.background,
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
@@ -47,26 +46,26 @@ const style = StyleSheet.create({
     appLogo: {
         fontSize: 24,
         fontWeight: "700",
-        color: colors.primary.base,
+        color: colors.primary["500"],
     },
     avatar: {
         width: 50,
         height: 50,
         borderRadius: 25,
         borderWidth: 1,
-        borderColor: colors.primary.base,
+        borderColor: colors.primary["500"],
     },
     modeBadge: {
-        backgroundColor: colors.secondary["95"],
+        backgroundColor: colors.secondary["100"],
         paddingVertical: 4,
         paddingHorizontal: 8,
         borderRadius: 25,
         borderWidth: 1,
-        borderColor: colors.secondary["90"],
+        borderColor: colors.secondary["500"],
     },
     badgeLabel: {
         fontSize: 12,
         fontWeight: "600",
-        color: colors.secondary["50"],
+        color: colors.secondary["500"],
     }
 });

@@ -41,12 +41,12 @@ const style = StyleSheet.create({
     progressBar: {
         width: '100%',
         height: 10,
-        backgroundColor: colors.neutral["95"],
+        backgroundColor: colors.neutral["50"],
         borderRadius: 5,
         overflow: 'hidden'
     },
     filledProgress: {
         height: '100%',
-        backgroundColor: colors.primary.base,
+        backgroundColor: colors.primary["500"],
     }
 });

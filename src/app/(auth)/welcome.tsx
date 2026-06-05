@@ -20,11 +20,11 @@ export default function Welcome() {
                     <Text style={[style.buttonText, { color: "white" }]}>Créer un nouveau foyer</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={style.joinHouseholdButton} activeOpacity={.8}>
-                    <UserPlus size={24} color={colors.primary.base} />
-                    <Text style={[style.buttonText, { color: colors.primary.base }]}>Rejoindre un foyer</Text>
+                    <UserPlus size={24} color={colors.primary["500"]} />
+                    <Text style={[style.buttonText, { color: colors.primary["500"] }]}>Rejoindre un foyer</Text>
                 </TouchableOpacity>
                 <TouchableOpacity activeOpacity={.5}>
-                    <Text style={{color: colors.neutral["20"]}}>Déjà un compte ? Connecte-toi</Text>
+                    <Text style={{color: colors.neutral["900"]}}>Déjà un compte ? Connecte-toi</Text>
                 </TouchableOpacity>
             </View>
         </View>
@@ -33,7 +33,7 @@ export default function Welcome() {
 
 const style = StyleSheet.create({
     container: {
-        backgroundColor: colors.background,
+        backgroundColor: colors.neutral["500"],
         flex: 1,
         justifyContent: 'space-around',
         alignItems: 'center',
@@ -47,20 +47,20 @@ const style = StyleSheet.create({
     title: {
         fontSize: 36,
         fontWeight: 'bold',
-        color: colors.primary.base,
+        color: colors.primary["500"],
         textAlign: 'center',
     },
     subtitle: {
         fontSize: 14,
         textAlign: 'center',
         width: "80%",
-        color: colors.neutral["20"]
+        color: colors.neutral["900"]
     },
     imageContainer: {
         width: 200,
         height: 200,
         borderRadius: 100,
-        backgroundColor: colors.primary.base,
+        backgroundColor: colors.primary["500"],
     },
     buttonsContainer: {
         width: '100%',
@@ -72,7 +72,7 @@ const style = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 8,
-        backgroundColor: colors.primary.base,
+        backgroundColor: colors.primary["500"],
         paddingVertical: 16,
         borderRadius: 16,
         width: "100%",
@@ -86,9 +86,9 @@ const style = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 8,
-        backgroundColor: colors.neutral["95"],
+        backgroundColor: colors.neutral["500"],
         borderWidth: 1,
-        borderColor: colors.neutral["90"],
+        borderColor: colors.neutral["600"],
         paddingVertical: 16,
         borderRadius: 16,
         width: "100%",
