@@ -10,6 +10,7 @@ import {useRouter} from "expo-router";
 import NewHouseholdSecondStep from "@/components/new-household/second-step";
 import {HouseholdMode} from "@/types/household";
 import NewHouseholdThirdStep from "@/components/new-household/third-step";
+import NewHouseholdLastStep from "@/components/new-household/last-step";
 
 const formSchema = z.object({
     householdTitle: z.string().min(3, "Le nom du foyer doit comporter au moins 3 caractères"),
@@ -31,13 +32,15 @@ export default function NewHousehold() {
 
     const onSubmit = (data: FormData) => {
         console.log(data, selectedMode);
+        setCurrentStep(3);
     }
 
     const steps = [
         <NewHouseholdFirstStep control={control} onNext={() => setCurrentStep(1)}/>,
         <NewHouseholdSecondStep selectedMode={selectedMode} onSelectMode={setSelectedMode}
                                 onNext={() => setCurrentStep(2)}/>,
-        <NewHouseholdThirdStep control={control} onSubmit={handleSubmit(onSubmit)} />
+        <NewHouseholdThirdStep control={control} onSubmit={handleSubmit(onSubmit)} />,
+        <NewHouseholdLastStep onTerminate={() => router.push('/(app)/(tabs)')} />
     ];
 
     const handleBack = () => {

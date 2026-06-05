@@ -3,7 +3,7 @@ import CurrentStep from "@/components/new-household/current-step";
 import {StyleSheet, Text, TextInput, TouchableOpacity, View} from "react-native";
 import {colors} from "@/constants/colors";
 import {Control, Controller} from "react-hook-form";
-import {Eye, EyeOff, Lock, Mail, User} from "lucide-react-native";
+import {ArrowRight, Eye, EyeOff, Lock, Mail, User} from "lucide-react-native";
 
 interface NewHouseholdThirdStepProps {
     control: Control<{
@@ -33,7 +33,7 @@ export default function NewHouseholdThirdStep({control, onSubmit}: NewHouseholdT
             <View style={style.formContainer}>
                 <View>
                     <Text style={style.formTitle}>Nom</Text>
-                    <Controller control={control} render={({field}) => (
+                    <Controller control={control} rules={{required: true}} render={({field}) => (
                         <View style={style.inputContainer}>
                             <User size={20} color={colors.neutral["600"]} style={style.inputIcon}/>
                             <TextInput textContentType="name" style={style.input} placeholder="John Doe" onChangeText={field.onChange} />
@@ -42,7 +42,7 @@ export default function NewHouseholdThirdStep({control, onSubmit}: NewHouseholdT
                 </View>
                 <View>
                     <Text style={style.formTitle}>Adresse e-mail</Text>
-                    <Controller control={control} render={({field}) => (
+                    <Controller control={control} rules={{required: true}} render={({field}) => (
                         <View style={style.inputContainer}>
                             <Mail size={20} color={colors.neutral["600"]} style={style.inputIcon}/>
                             <TextInput textContentType="emailAddress" style={style.input} placeholder="john.doe@cohabit.com" onChangeText={field.onChange} />
@@ -51,7 +51,7 @@ export default function NewHouseholdThirdStep({control, onSubmit}: NewHouseholdT
                 </View>
                 <View>
                     <Text style={style.formTitle}>Mot de passe</Text>
-                    <Controller control={control} render={({field}) => (
+                    <Controller control={control} rules={{required: true}} render={({field}) => (
                         <View style={style.inputContainer}>
                             <Lock size={20} color={colors.neutral["600"]} style={style.inputIcon}/>
                             <TextInput secureTextEntry={!showPassword} textContentType="newPassword" style={style.input} placeholder="Mot de passe" onChangeText={field.onChange} />
@@ -69,7 +69,8 @@ export default function NewHouseholdThirdStep({control, onSubmit}: NewHouseholdT
             <View style={style.bottomContainer}>
                 <TouchableOpacity style={[style.nextButton, {backgroundColor: colors.primary["500"]}]}
                                   activeOpacity={.8} onPress={onSubmit}>
-                    <Text style={style.nextButtonText}>Terminer</Text>
+                    <Text style={style.nextButtonText}>Suivant</Text>
+                    <ArrowRight size={24} color="white"/>
                 </TouchableOpacity>
             </View>
         </>
