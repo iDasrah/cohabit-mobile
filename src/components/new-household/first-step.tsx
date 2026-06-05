@@ -9,8 +9,14 @@ import {ArrowRight} from "lucide-react-native";
 interface NewHouseholdFirstStepProps {
     control: Control<{
         householdTitle: string
+        name: string
+        email: string
+        password: string
     }, any, {
         householdTitle: string
+        name: string
+        email: string
+        password: string
     }>;
     onNext: () => void;
 }
@@ -18,7 +24,7 @@ interface NewHouseholdFirstStepProps {
 export default function NewHouseholdFirstStep({control, onNext}: NewHouseholdFirstStepProps) {
     return (
         <>
-            <CurrentStep currentStep={1} maxStep={3}/>
+            <CurrentStep currentStep={1} maxStep={4}/>
             <View style={style.header}>
                 <Text style={style.title}>Nommez votre foyer</Text>
                 <Text style={style.subtitle}>Donnez un nom unique à votre espace de vie partagé pour commencer à vous
@@ -28,7 +34,7 @@ export default function NewHouseholdFirstStep({control, onNext}: NewHouseholdFir
                 <View>
                     <Text style={style.formTitle}>Nom du foyer</Text>
                     <Controller control={control} rules={{required: true}} render={({field}) => (
-                        <TextInput style={style.input} placeholder="Ex: La Casa de Papel, Appart 402..."
+                        <TextInput textContentType="name" style={style.input} placeholder="Ex: La Casa de Papel, Appart 402..."
                                    onChangeText={field.onChange} value={field.value}/>
                     )} name="householdTitle"/>
                 </View>
@@ -72,10 +78,12 @@ const style = StyleSheet.create({
         textTransform: "uppercase"
     },
     input: {
-        backgroundColor: "white",
+        backgroundColor: colors.neutral["400"],
         padding: 18,
         borderRadius: 8,
-        fontSize: 16
+        fontSize: 16,
+        borderWidth: 1,
+        borderColor: colors.neutral["600"],
     },
     image: {
         width: "100%",

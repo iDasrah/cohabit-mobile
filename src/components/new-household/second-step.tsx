@@ -14,7 +14,7 @@ interface NewHouseholdSecondStepProps {
 export default function NewHouseholdSecondStep({selectedMode, onSelectMode, onNext}: NewHouseholdSecondStepProps) {
     return (
         <>
-            <CurrentStep currentStep={2} maxStep={3}/>
+            <CurrentStep currentStep={2} maxStep={4}/>
             <View style={style.header}>
                 <Text style={style.title}>Choisissez votre mode</Text>
                 <Text style={style.subtitle}>Définissez la dynamique de votre colocation. Vous pourrez changer plus
