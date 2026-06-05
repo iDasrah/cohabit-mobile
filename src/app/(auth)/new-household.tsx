@@ -21,13 +21,14 @@ export default function NewHousehold() {
     const [currentStep, setCurrentStep] = useState(0);
     const [selectedMode, setSelectedMode] = useState<HouseholdMode>(HouseholdMode.TRUST);
 
-    const { control, handleSubmit } = useForm<FormData>({
+    const {control, handleSubmit} = useForm<FormData>({
         resolver: zodResolver(formSchema)
     });
 
     const steps = [
-        <NewHouseholdFirstStep control={control} onNext={() => setCurrentStep(1)} />,
-        <NewHouseholdSecondStep selectedMode={selectedMode} onSelectMode={setSelectedMode} onNext={() => setCurrentStep(2)} />
+        <NewHouseholdFirstStep control={control} onNext={() => setCurrentStep(1)}/>,
+        <NewHouseholdSecondStep selectedMode={selectedMode} onSelectMode={setSelectedMode}
+                                onNext={() => setCurrentStep(2)}/>
     ];
 
     const handleBack = () => {
@@ -42,7 +43,7 @@ export default function NewHousehold() {
         <View style={style.container}>
             <View style={style.header}>
                 <TouchableOpacity onPress={handleBack} activeOpacity={.8}>
-                    <ArrowLeft size={24} color={colors.primary["800"]} />
+                    <ArrowLeft size={24} color={colors.primary["800"]}/>
                 </TouchableOpacity>
                 <Text style={style.headerText}>Création d'un foyer</Text>
             </View>

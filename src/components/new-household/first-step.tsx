@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet, TextInput, TouchableOpacity} from 'react-native'
+import {StyleSheet, Text, TextInput, TouchableOpacity, View} from 'react-native'
 import React from 'react'
 import CurrentStep from "./current-step";
 import {colors} from "@/constants/colors";
@@ -15,29 +15,33 @@ interface NewHouseholdFirstStepProps {
     onNext: () => void;
 }
 
-export default function NewHouseholdFirstStep({ control, onNext }: NewHouseholdFirstStepProps) {
+export default function NewHouseholdFirstStep({control, onNext}: NewHouseholdFirstStepProps) {
     return (
         <>
-            <CurrentStep currentStep={1} maxStep={3} />
+            <CurrentStep currentStep={1} maxStep={3}/>
             <View style={style.header}>
                 <Text style={style.title}>Nommez votre foyer</Text>
-                <Text style={style.subtitle}>Donnez un nom unique à votre espace de vie partagé pour commencer à vous organiser.</Text>
+                <Text style={style.subtitle}>Donnez un nom unique à votre espace de vie partagé pour commencer à vous
+                    organiser.</Text>
             </View>
             <View style={style.formContainer}>
                 <View>
                     <Text style={style.formTitle}>Nom du foyer</Text>
-                    <Controller control={control} rules={{required: true}} render={({ field }) => (
-                        <TextInput style={style.input} placeholder="Ex: La Casa de Papel, Appart 402..." onChangeText={field.onChange} value={field.value} />
-                    )} name="householdTitle" />
+                    <Controller control={control} rules={{required: true}} render={({field}) => (
+                        <TextInput style={style.input} placeholder="Ex: La Casa de Papel, Appart 402..."
+                                   onChangeText={field.onChange} value={field.value}/>
+                    )} name="householdTitle"/>
                 </View>
-                <Image source="https://picsum.photos/1280/720" style={style.image} />
+                <Image source="https://picsum.photos/1280/720" style={style.image}/>
             </View>
             <View style={style.bottomContainer}>
-                <TouchableOpacity style={[style.nextButton, { backgroundColor: colors.primary["500"] }]} activeOpacity={.8} onPress={onNext}>
+                <TouchableOpacity style={[style.nextButton, {backgroundColor: colors.primary["500"]}]}
+                                  activeOpacity={.8} onPress={onNext}>
                     <Text style={style.nextButtonText}>Suivant</Text>
-                    <ArrowRight size={24} color="white" />
+                    <ArrowRight size={24} color="white"/>
                 </TouchableOpacity>
-                <Text style={style.bottomText}>Vous pourrez modifier ce nom à tout moment dans les paramètres de votre foyer.</Text>
+                <Text style={style.bottomText}>Vous pourrez modifier ce nom à tout moment dans les paramètres de votre
+                    foyer.</Text>
             </View>
         </>
     )

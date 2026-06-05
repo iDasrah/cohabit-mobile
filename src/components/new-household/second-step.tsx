@@ -63,9 +63,10 @@ export default function NewHouseholdSecondStep({selectedMode, onSelectMode, onNe
                 </TouchableOpacity>
             </View>
             <View style={style.bottomContainer}>
-                <TouchableOpacity style={[style.nextButton, { backgroundColor: colors.primary["500"] }]} activeOpacity={.8} onPress={onNext}>
+                <TouchableOpacity style={[style.nextButton, {backgroundColor: colors.primary["500"]}]}
+                                  activeOpacity={.8} onPress={onNext}>
                     <Text style={style.nextButtonText}>Suivant</Text>
-                    <ArrowRight size={24} color="white" />
+                    <ArrowRight size={24} color="white"/>
                 </TouchableOpacity>
             </View>
         </>

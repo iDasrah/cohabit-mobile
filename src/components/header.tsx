@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet} from "react-native";
+import {StyleSheet, Text, View} from "react-native";
 import {colors} from "@/constants/colors";
 import {Image} from "expo-image";
 import {BadgeCheck} from "lucide-react-native";
@@ -7,17 +7,17 @@ export default function Header() {
     const avatar = "https://i.pravatar.cc/300";
 
     return (
-      <View style={style.container}>
-          <View style={style.group}>
-              <Image source={avatar} style={style.avatar} />
-              <Text style={style.appLogo}>Cohabit</Text>
-          </View>
-          <View style={[style.group, {gap: 4}, style.modeBadge]}>
-              <BadgeCheck color={colors.secondary["100"]} fill={colors.secondary["500"]} />
-              <Text style={style.badgeLabel}>Mode Confiance</Text>
-          </View>
-      </View>
-  );
+        <View style={style.container}>
+            <View style={style.group}>
+                <Image source={avatar} style={style.avatar}/>
+                <Text style={style.appLogo}>Cohabit</Text>
+            </View>
+            <View style={[style.group, {gap: 4}, style.modeBadge]}>
+                <BadgeCheck color={colors.secondary["100"]} fill={colors.secondary["500"]}/>
+                <Text style={style.badgeLabel}>Mode Confiance</Text>
+            </View>
+        </View>
+    );
 }
 
 const style = StyleSheet.create({

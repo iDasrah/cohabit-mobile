@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native'
 import {colors} from "@/constants/colors";
 import {HousePlus, UserPlus} from "lucide-react-native";
 import {useRouter} from "expo-router";
@@ -15,13 +15,14 @@ export default function Welcome() {
             <View style={style.imageContainer}>
             </View>
             <View style={style.buttonsContainer}>
-                <TouchableOpacity style={style.createHouseholdButton} activeOpacity={.8} onPress={() => router.push("/(auth)/new-household")}>
-                    <HousePlus size={24} color="white" />
-                    <Text style={[style.buttonText, { color: "white" }]}>Créer un nouveau foyer</Text>
+                <TouchableOpacity style={style.createHouseholdButton} activeOpacity={.8}
+                                  onPress={() => router.push("/(auth)/new-household")}>
+                    <HousePlus size={24} color="white"/>
+                    <Text style={[style.buttonText, {color: "white"}]}>Créer un nouveau foyer</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={style.joinHouseholdButton} activeOpacity={.8}>
-                    <UserPlus size={24} color={colors.primary["500"]} />
-                    <Text style={[style.buttonText, { color: colors.primary["500"] }]}>Rejoindre un foyer</Text>
+                    <UserPlus size={24} color={colors.primary["500"]}/>
+                    <Text style={[style.buttonText, {color: colors.primary["500"]}]}>Rejoindre un foyer</Text>
                 </TouchableOpacity>
                 <TouchableOpacity activeOpacity={.5}>
                     <Text style={{color: colors.neutral["900"]}}>Déjà un compte ? Connecte-toi</Text>

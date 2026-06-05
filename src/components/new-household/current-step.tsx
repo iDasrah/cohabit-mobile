@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet} from 'react-native'
+import {StyleSheet, Text, View} from 'react-native'
 import React from 'react'
 import {colors} from "@/constants/colors";
 
@@ -7,7 +7,7 @@ interface CurrentStepProps {
     maxStep: number;
 }
 
-export default function CurrentStep({ currentStep, maxStep }: CurrentStepProps) {
+export default function CurrentStep({currentStep, maxStep}: CurrentStepProps) {
     const percent = Math.round((currentStep / maxStep) * 100);
 
     return (
@@ -17,7 +17,7 @@ export default function CurrentStep({ currentStep, maxStep }: CurrentStepProps) 
                 <Text style={style.topText}>{percent}%</Text>
             </View>
             <View style={style.progressBar}>
-                <View style={[style.filledProgress, { width: `${percent}%` }]} />
+                <View style={[style.filledProgress, {width: `${percent}%`}]}/>
             </View>
         </View>
     )

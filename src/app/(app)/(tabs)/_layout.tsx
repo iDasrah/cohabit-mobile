@@ -1,6 +1,6 @@
 import {TabList, Tabs, TabSlot, TabTrigger} from "expo-router/ui";
 import {StyleSheet, Text} from "react-native";
-import {ClipboardList, Settings, LayoutDashboard} from "lucide-react-native";
+import {ClipboardList, LayoutDashboard, Settings} from "lucide-react-native";
 import {JSX, useState} from "react";
 import {colors} from "@/constants/colors";
 import Header from "@/components/header";
@@ -39,7 +39,7 @@ export default function TabsLayout() {
 
     return (
         <Tabs style={style.container}>
-            <Header />
+            <Header/>
             <TabSlot/>
             <TabList style={style.tab}>
                 {tabs.map((tab) => (
@@ -72,14 +72,14 @@ const style = StyleSheet.create({
         paddingHorizontal: 10,
         width: "80%",
         alignSelf: "center",
-            shadowColor: "#000",
-            shadowOffset: {
-                width: 0,
-                height: 1,
-            },
-            shadowOpacity: 0.1,
-            shadowRadius: 1,
-            elevation: 5,
+        shadowColor: "#000",
+        shadowOffset: {
+            width: 0,
+            height: 1,
+        },
+        shadowOpacity: 0.1,
+        shadowRadius: 1,
+        elevation: 5,
     },
     tabTrigger: {
         padding: 10,
