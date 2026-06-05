@@ -1,12 +1,16 @@
 import {Stack} from "expo-router";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {colors} from "@/constants/colors";
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+
+const queryClient = new QueryClient();
 
 export default function RootLayout() {
     const isLoggedIn = false;
 
     return (
         <SafeAreaView style={{flex: 1, backgroundColor: colors.neutral["500"]}}>
+            <QueryClientProvider client={queryClient}>
             <Stack screenOptions={{headerShown: false}}>
                 <Stack.Protected guard={!isLoggedIn}>
                     <Stack.Screen name="(auth)"/>
@@ -20,6 +24,7 @@ export default function RootLayout() {
                     />
                 </Stack.Protected>
             </Stack>
+            </QueryClientProvider>
         </SafeAreaView>
     );
 }

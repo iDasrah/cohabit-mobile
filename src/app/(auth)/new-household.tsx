@@ -11,6 +11,8 @@ import NewHouseholdSecondStep from "@/components/new-household/second-step";
 import {HouseholdMode} from "@/types/household";
 import NewHouseholdThirdStep from "@/components/new-household/third-step";
 import NewHouseholdLastStep from "@/components/new-household/last-step";
+import {authClient} from "@/lib/auth-client";
+import {useCreateHousehold} from "@/queries/household";
 
 const formSchema = z.object({
     householdTitle: z.string().min(3, "Le nom du foyer doit comporter au moins 3 caractères"),
@@ -25,14 +27,30 @@ export default function NewHousehold() {
     const router = useRouter();
     const [currentStep, setCurrentStep] = useState(0);
     const [selectedMode, setSelectedMode] = useState<HouseholdMode>(HouseholdMode.TRUST);
+    const { mutate: createHousehold, data: newHousehold } = useCreateHousehold();
 
     const {control, handleSubmit} = useForm<FormData>({
         resolver: zodResolver(formSchema)
     });
 
-    const onSubmit = (data: FormData) => {
-        console.log(data, selectedMode);
-        setCurrentStep(3);
+    const onSubmit = async (data: FormData) => {
+        try {
+            await authClient.signUp.email({
+                email: data.email,
+                password: data.password,
+                name: data.name,
+            });
+            createHousehold({
+                household: {
+                    name: data.householdTitle,
+                    mode: selectedMode
+                },
+            }, {
+                onSuccess: () => setCurrentStep(3)
+            });
+        } catch (error) {
+            router.back();
+        }
     }
 
     const steps = [
@@ -40,7 +58,7 @@ export default function NewHousehold() {
         <NewHouseholdSecondStep selectedMode={selectedMode} onSelectMode={setSelectedMode}
                                 onNext={() => setCurrentStep(2)}/>,
         <NewHouseholdThirdStep control={control} onSubmit={handleSubmit(onSubmit)} />,
-        <NewHouseholdLastStep onTerminate={() => router.push('/(app)/(tabs)')} />
+        <NewHouseholdLastStep code={newHousehold?.inviteCode} onTerminate={() => router.push('/(app)/(tabs)')} />
     ];
 
     const handleBack = () => {

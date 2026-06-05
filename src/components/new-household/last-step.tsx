@@ -3,12 +3,20 @@ import React from 'react'
 import CurrentStep from "@/components/new-household/current-step";
 import {ArrowRight, Copy, UserPlus} from "lucide-react-native";
 import {colors} from "@/constants/colors";
+import * as Clipboard from 'expo-clipboard';
 
 interface NewHouseholdLastStepProps {
     onTerminate: () => void;
+    code?: string;
 }
 
-export default function NewHouseholdLastStep({onTerminate}: NewHouseholdLastStepProps) {
+export default function NewHouseholdLastStep({onTerminate, code}: NewHouseholdLastStepProps) {
+    const copyCodeToClipboard = async () => {
+        if (code) {
+            await Clipboard.setStringAsync(code);
+        }
+    }
+
     return (
         <>
             <CurrentStep currentStep={4} maxStep={4}/>
@@ -22,9 +30,9 @@ export default function NewHouseholdLastStep({onTerminate}: NewHouseholdLastStep
             <View style={style.codeContainer}>
                 <Text style={style.codeTitle}>Code d'invitation</Text>
                 <View style={style.code}>
-                    <Text style={style.codeText}>ABCD-1234</Text>
+                    <Text style={style.codeText}>{code?.slice(0, 3)}-{code?.slice(3)}</Text>
                 </View>
-                <TouchableOpacity activeOpacity={.8} style={style.copyCodeButton}>
+                <TouchableOpacity activeOpacity={.8} style={style.copyCodeButton} onPress={copyCodeToClipboard}>
                     <Copy size={24} color="white"/>
                     <Text style={style.copyCodeButtonText}>Copier le code</Text>
                 </TouchableOpacity>
