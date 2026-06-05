@@ -6,7 +6,7 @@
       "name": "cohabit-mobile",
       "dependencies": {
         "@expo/ui": "~56.0.15",
-        "expo": "~56.0.8",
+        "expo": "^56.0.8",
         "expo-constants": "~56.0.16",
         "expo-dev-client": "~56.0.18",
         "expo-device": "~56.0.4",
