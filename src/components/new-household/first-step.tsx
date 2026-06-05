@@ -1,0 +1,106 @@
+import {View, Text, StyleSheet, TextInput, TouchableOpacity} from 'react-native'
+import React from 'react'
+import CurrentStep from "./current-step";
+import {colors} from "@/constants/colors";
+import {Control, Controller} from "react-hook-form";
+import {Image} from "expo-image";
+import {ArrowRight} from "lucide-react-native";
+
+interface NewHouseholdFirstStepProps {
+    control: Control<{
+        householdTitle: string
+    }, any, {
+        householdTitle: string
+    }>;
+    onNext: () => void;
+}
+
+export default function NewHouseholdFirstStep({ control, onNext }: NewHouseholdFirstStepProps) {
+    return (
+        <>
+            <CurrentStep currentStep={1} maxStep={3} />
+            <View style={style.header}>
+                <Text style={style.title}>Nommez votre foyer</Text>
+                <Text style={style.subtitle}>Donnez un nom unique à votre espace de vie partagé pour commencer à vous organiser.</Text>
+            </View>
+            <View style={style.formContainer}>
+                <View>
+                    <Text style={style.formTitle}>Nom du foyer</Text>
+                    <Controller control={control} rules={{required: true}} render={({ field }) => (
+                        <TextInput style={style.input} placeholder="Ex: La Casa de Papel, Appart 402..." onChangeText={field.onChange} value={field.value} />
+                    )} name="householdTitle" />
+                </View>
+                <Image source="https://picsum.photos/1280/720" style={style.image} />
+            </View>
+            <View style={style.bottomContainer}>
+                <TouchableOpacity style={[style.nextButton, { backgroundColor: colors.primary.base }]} activeOpacity={.8} onPress={onNext}>
+                    <Text style={style.nextButtonText}>Suivant</Text>
+                    <ArrowRight size={24} color="white" />
+                </TouchableOpacity>
+                <Text style={style.bottomText}>Vous pourrez modifier ce nom à tout moment dans les paramètres de votre foyer.</Text>
+            </View>
+        </>
+    )
+}
+
+const style = StyleSheet.create({
+    header: {
+        gap: 10
+    },
+    title: {
+        fontSize: 28,
+        fontWeight: 'bold',
+    },
+    subtitle: {
+        fontSize: 18,
+        color: colors.neutral["20"]
+    },
+    formContainer: {
+        backgroundColor: colors.neutral["95"],
+        padding: 25,
+        borderRadius: 16,
+        marginTop: 20
+    },
+    formTitle: {
+        fontSize: 12,
+        fontWeight: 'bold',
+        marginBottom: 10,
+        textTransform: "uppercase"
+    },
+    input: {
+        backgroundColor: "white",
+        padding: 18,
+        borderRadius: 8,
+        fontSize: 16
+    },
+    image: {
+        width: "100%",
+        height: 200,
+        borderRadius: 10,
+        marginTop: 20
+    },
+    bottomContainer: {
+        marginTop: 20,
+        gap: 10,
+        alignItems: 'center'
+    },
+    nextButton: {
+        width: "100%",
+        padding: 20,
+        borderRadius: 32,
+        alignItems: 'center',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: 10
+    },
+    nextButtonText: {
+        color: "white",
+        fontWeight: 'bold',
+        fontSize: 20,
+    },
+    bottomText: {
+        fontSize: 12,
+        color: colors.neutral["20"],
+        textAlign: 'center'
+    }
+});

@@ -15,7 +15,7 @@ export default function Welcome() {
             <View style={style.imageContainer}>
             </View>
             <View style={style.buttonsContainer}>
-                <TouchableOpacity style={style.createHouseholdButton} activeOpacity={.8}>
+                <TouchableOpacity style={style.createHouseholdButton} activeOpacity={.8} onPress={() => router.push("/(auth)/new-household")}>
                     <HousePlus size={24} color="white" />
                     <Text style={[style.buttonText, { color: "white" }]}>Créer un nouveau foyer</Text>
                 </TouchableOpacity>
@@ -86,9 +86,9 @@ const style = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 8,
-        backgroundColor: colors.neutral["90"],
+        backgroundColor: colors.neutral["95"],
         borderWidth: 1,
-        borderColor: colors.neutral["80"],
+        borderColor: colors.neutral["90"],
         paddingVertical: 16,
         borderRadius: 16,
         width: "100%",

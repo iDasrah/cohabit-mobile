@@ -9,7 +9,7 @@ export default function RootLayout() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
       <Stack screenOptions={{ headerShown: false }}>
           <Stack.Protected guard={!isLoggedIn}>
-              <Stack.Screen name="(auth)/welcome" />
+              <Stack.Screen name="(auth)" />
           </Stack.Protected>
           <Stack.Protected guard={isLoggedIn}>
               <Stack.Screen

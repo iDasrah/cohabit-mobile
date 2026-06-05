@@ -12,9 +12,10 @@ export const colors = {
     tertiary: "#FF9F0A",
     neutral: {
         base: "#F2F2F7",
+        95: "#F0F0F5",
         90: "#E2E2E7",
         80: "#C6C6CB",
         20: "#2E3034"
     },
-    background: "#F0F0F5",
+    background: "#FFFFFF",
 }
