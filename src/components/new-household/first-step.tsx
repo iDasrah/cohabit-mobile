@@ -18,10 +18,12 @@ interface NewHouseholdFirstStepProps {
         email: string
         password: string
     }>;
+    canNext: boolean;
     onNext: () => void;
 }
 
-export default function NewHouseholdFirstStep({control, onNext}: NewHouseholdFirstStepProps) {
+export default function NewHouseholdFirstStep({control, onNext, canNext}: NewHouseholdFirstStepProps) {
+
     return (
         <>
             <CurrentStep currentStep={1} maxStep={4}/>
@@ -41,13 +43,15 @@ export default function NewHouseholdFirstStep({control, onNext}: NewHouseholdFir
                 <Image source="https://picsum.photos/1280/720" style={style.image}/>
             </View>
             <View style={style.bottomContainer}>
-                <TouchableOpacity style={[style.nextButton, {backgroundColor: colors.primary["500"]}]}
-                                  activeOpacity={.8} onPress={onNext}>
+                <TouchableOpacity style={[style.nextButton, canNext ? {backgroundColor: colors.primary["500"]} : {backgroundColor: colors.neutral["600"]}]}
+                                  activeOpacity={.8} onPress={onNext}
+                                  disabled={!canNext}>
                     <Text style={style.nextButtonText}>Suivant</Text>
                     <ArrowRight size={24} color="white"/>
                 </TouchableOpacity>
-                <Text style={style.bottomText}>Vous pourrez modifier ce nom à tout moment dans les paramètres de votre
-                    foyer.</Text>
+                <Text style={style.bottomText}>
+                    Vous pourrez modifier ce nom à tout moment dans les paramètres de votre foyer.
+                </Text>
             </View>
         </>
     )

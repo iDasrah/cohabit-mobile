@@ -29,8 +29,14 @@ export default function NewHousehold() {
     const [selectedMode, setSelectedMode] = useState<HouseholdMode>(HouseholdMode.TRUST);
     const { mutate: createHousehold, data: newHousehold } = useCreateHousehold();
 
-    const {control, handleSubmit} = useForm<FormData>({
-        resolver: zodResolver(formSchema)
+    const {control, handleSubmit, formState} = useForm<FormData>({
+        resolver: zodResolver(formSchema),
+        defaultValues: {
+            householdTitle: '',
+            name: '',
+            email: '',
+            password: ''
+        }
     });
 
     const onSubmit = async (data: FormData) => {
@@ -54,7 +60,7 @@ export default function NewHousehold() {
     }
 
     const steps = [
-        <NewHouseholdFirstStep control={control} onNext={() => setCurrentStep(1)}/>,
+        <NewHouseholdFirstStep control={control} onNext={() => setCurrentStep(1)} canNext={formState.dirtyFields.householdTitle ?? false}/>,
         <NewHouseholdSecondStep selectedMode={selectedMode} onSelectMode={setSelectedMode}
                                 onNext={() => setCurrentStep(2)}/>,
         <NewHouseholdThirdStep control={control} onSubmit={handleSubmit(onSubmit)} />,
