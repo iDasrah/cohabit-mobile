@@ -1,10 +1,12 @@
 import {StyleSheet, Text, TextInput, TouchableOpacity, View} from 'react-native'
 import React from 'react'
-import CurrentStep from "./current-step";
+import CurrentStep from "../current-step";
 import {colors} from "@/constants/colors";
 import {Control, Controller} from "react-hook-form";
 import {Image} from "expo-image";
 import {ArrowRight} from "lucide-react-native";
+import StepHeader from "@/components/auth/step-header";
+import NextButton from "@/components/auth/next-button";
 
 interface NewHouseholdFirstStepProps {
     control: Control<{
@@ -27,11 +29,7 @@ export default function NewHouseholdFirstStep({control, onNext, canNext}: NewHou
     return (
         <>
             <CurrentStep currentStep={1} maxStep={4}/>
-            <View style={style.header}>
-                <Text style={style.title}>Nommez votre foyer</Text>
-                <Text style={style.subtitle}>Donnez un nom unique à votre espace de vie partagé pour commencer à vous
-                    organiser.</Text>
-            </View>
+            <StepHeader title={"Nommez votre foyer"} subtitle={"Donnez un nom unique à votre espace de vie partagé pour commencer à vous organiser."}/>
             <View style={style.formContainer}>
                 <View>
                     <Text style={style.formTitle}>Nom du foyer</Text>
@@ -43,12 +41,7 @@ export default function NewHouseholdFirstStep({control, onNext, canNext}: NewHou
                 <Image source="https://picsum.photos/1280/720" style={style.image}/>
             </View>
             <View style={style.bottomContainer}>
-                <TouchableOpacity style={[style.nextButton, canNext ? {backgroundColor: colors.primary["500"]} : {backgroundColor: colors.neutral["600"]}]}
-                                  activeOpacity={.8} onPress={onNext}
-                                  disabled={!canNext}>
-                    <Text style={style.nextButtonText}>Suivant</Text>
-                    <ArrowRight size={24} color="white"/>
-                </TouchableOpacity>
+                <NextButton onPress={onNext} canPress={canNext}/>
                 <Text style={style.bottomText}>
                     Vous pourrez modifier ce nom à tout moment dans les paramètres de votre foyer.
                 </Text>
@@ -58,17 +51,6 @@ export default function NewHouseholdFirstStep({control, onNext, canNext}: NewHou
 }
 
 const style = StyleSheet.create({
-    header: {
-        gap: 10
-    },
-    title: {
-        fontSize: 28,
-        fontWeight: 'bold',
-    },
-    subtitle: {
-        fontSize: 18,
-        color: colors.neutral["900"]
-    },
     formContainer: {
         backgroundColor: colors.neutral["50"],
         padding: 25,
@@ -99,20 +81,6 @@ const style = StyleSheet.create({
         marginTop: 20,
         gap: 10,
         alignItems: 'center'
-    },
-    nextButton: {
-        width: "100%",
-        padding: 20,
-        borderRadius: 32,
-        alignItems: 'center',
-        flexDirection: 'row',
-        justifyContent: 'center',
-        gap: 10
-    },
-    nextButtonText: {
-        color: "white",
-        fontWeight: 'bold',
-        fontSize: 20,
     },
     bottomText: {
         fontSize: 12,

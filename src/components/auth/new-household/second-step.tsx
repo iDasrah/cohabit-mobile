@@ -1,9 +1,11 @@
 import React from 'react'
-import CurrentStep from "@/components/new-household/current-step";
+import CurrentStep from "@/components/auth/current-step";
 import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {colors} from "@/constants/colors";
 import {ArrowRight, Heart, ShieldCheck} from "lucide-react-native";
 import {HouseholdMode} from "@/types/household";
+import StepHeader from "@/components/auth/step-header";
+import NextButton from "@/components/auth/next-button";
 
 interface NewHouseholdSecondStepProps {
     selectedMode: HouseholdMode;
@@ -15,11 +17,7 @@ export default function NewHouseholdSecondStep({selectedMode, onSelectMode, onNe
     return (
         <>
             <CurrentStep currentStep={2} maxStep={4}/>
-            <View style={style.header}>
-                <Text style={style.title}>Choisissez votre mode</Text>
-                <Text style={style.subtitle}>Définissez la dynamique de votre colocation. Vous pourrez changer plus
-                    tard.</Text>
-            </View>
+            <StepHeader title={"Choisissez votre mode"} subtitle={"Définissez la dynamique de votre colocation. Vous pourrez changer plus tard."}/>
             <View style={style.modesContainer}>
                 <TouchableOpacity
                     style={[style.modeContainer, selectedMode === HouseholdMode.TRUST && {backgroundColor: colors.secondary["300"]}]}
@@ -63,28 +61,13 @@ export default function NewHouseholdSecondStep({selectedMode, onSelectMode, onNe
                 </TouchableOpacity>
             </View>
             <View style={style.bottomContainer}>
-                <TouchableOpacity style={[style.nextButton, {backgroundColor: colors.primary["500"]}]}
-                                  activeOpacity={.8} onPress={onNext}>
-                    <Text style={style.nextButtonText}>Suivant</Text>
-                    <ArrowRight size={24} color="white"/>
-                </TouchableOpacity>
+                <NextButton onPress={onNext}/>
             </View>
         </>
     )
 }
 
 const style = StyleSheet.create({
-    header: {
-        gap: 10
-    },
-    title: {
-        fontSize: 28,
-        fontWeight: 'bold',
-    },
-    subtitle: {
-        fontSize: 18,
-        color: colors.neutral["900"]
-    },
     modesContainer: {
         marginTop: 20,
         gap: 20
@@ -130,19 +113,5 @@ const style = StyleSheet.create({
     bottomContainer: {
         marginTop: 30,
         alignItems: 'center'
-    },
-    nextButton: {
-        width: "100%",
-        padding: 20,
-        borderRadius: 32,
-        alignItems: 'center',
-        flexDirection: 'row',
-        justifyContent: 'center',
-        gap: 10
-    },
-    nextButtonText: {
-        color: "white",
-        fontWeight: 'bold',
-        fontSize: 20,
     },
 });

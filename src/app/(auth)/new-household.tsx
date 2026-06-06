@@ -1,18 +1,18 @@
-import {ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native'
+import {ScrollView, StyleSheet, View} from 'react-native'
 import React, {useState} from 'react'
 import {colors} from "@/constants/colors";
-import {ArrowLeft} from "lucide-react-native";
-import NewHouseholdFirstStep from "@/components/new-household/first-step";
+import NewHouseholdFirstStep from "@/components/auth/new-household/first-step";
 import {useForm} from "react-hook-form";
 import {z} from "zod";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useRouter} from "expo-router";
-import NewHouseholdSecondStep from "@/components/new-household/second-step";
+import NewHouseholdSecondStep from "@/components/auth/new-household/second-step";
 import {HouseholdMode} from "@/types/household";
-import NewHouseholdThirdStep from "@/components/new-household/third-step";
-import NewHouseholdLastStep from "@/components/new-household/last-step";
+import NewHouseholdThirdStep from "@/components/auth/new-household/third-step";
+import NewHouseholdLastStep from "@/components/auth/new-household/last-step";
 import {authClient} from "@/lib/auth-client";
 import {useCreateHousehold} from "@/queries/household";
+import BackHeader from "@/components/auth/back-header";
 
 const formSchema = z.object({
     householdTitle: z.string().min(3, "Le nom du foyer doit comporter au moins 3 caractères"),
@@ -77,12 +77,7 @@ export default function NewHousehold() {
 
     return (
         <View style={style.container}>
-            <View style={style.header}>
-                <TouchableOpacity onPress={handleBack} activeOpacity={.8}>
-                    <ArrowLeft size={24} color={colors.primary["800"]}/>
-                </TouchableOpacity>
-                <Text style={style.headerText}>Création d'un foyer</Text>
-            </View>
+            <BackHeader onBack={handleBack} text={"Création d'un foyer"}/>
             <ScrollView style={style.stepContainer}>
                 {steps[currentStep]}
             </ScrollView>
@@ -94,19 +89,6 @@ const style = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: colors.neutral["500"]
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 12,
-        padding: 20
-    },
-    headerText: {
-        fontSize: 20,
-        color: colors.primary["800"],
-        fontWeight: 'bold',
-        flex: 1,
-        textAlign: "center"
     },
     stepContainer: {
         flex: 1,

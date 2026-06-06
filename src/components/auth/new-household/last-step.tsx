@@ -1,9 +1,10 @@
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
 import React from 'react'
-import CurrentStep from "@/components/new-household/current-step";
+import CurrentStep from "@/components/auth/current-step";
 import {ArrowRight, Copy, UserPlus} from "lucide-react-native";
 import {colors} from "@/constants/colors";
 import * as Clipboard from 'expo-clipboard';
+import NextButton from "@/components/auth/next-button";
 
 interface NewHouseholdLastStepProps {
     onTerminate: () => void;
@@ -38,11 +39,7 @@ export default function NewHouseholdLastStep({onTerminate, code}: NewHouseholdLa
                 </TouchableOpacity>
             </View>
             <View style={style.bottomContainer}>
-                <TouchableOpacity style={[style.nextButton, {backgroundColor: colors.primary["500"]}]}
-                                  activeOpacity={.8}
-                                  onPress={onTerminate}>
-                    <Text style={style.nextButtonText}>Terminer</Text>
-                </TouchableOpacity>
+                <NextButton onPress={onTerminate} text={"Terminer"}/>
             </View>
         </>
     )
@@ -125,19 +122,5 @@ const style = StyleSheet.create({
     bottomContainer: {
         marginTop: 30,
         alignItems: 'center'
-    },
-    nextButton: {
-        width: "100%",
-        padding: 20,
-        borderRadius: 32,
-        alignItems: 'center',
-        flexDirection: 'row',
-        justifyContent: 'center',
-        gap: 10
-    },
-    nextButtonText: {
-        color: "white",
-        fontWeight: 'bold',
-        fontSize: 20,
     },
 });
