@@ -1,8 +1,8 @@
 import React from 'react'
 import CurrentStep from "@/components/auth/current-step";
-import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {ScrollView, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {colors} from "@/constants/colors";
-import {ArrowRight, Heart, ShieldCheck} from "lucide-react-native";
+import {Heart, ShieldCheck} from "lucide-react-native";
 import {HouseholdMode} from "@/types/household";
 import StepHeader from "@/components/auth/step-header";
 import NextButton from "@/components/auth/next-button";
@@ -15,9 +15,10 @@ interface NewHouseholdSecondStepProps {
 
 export default function NewHouseholdSecondStep({selectedMode, onSelectMode, onNext}: NewHouseholdSecondStepProps) {
     return (
-        <>
+        <ScrollView showsVerticalScrollIndicator={false}>
             <CurrentStep currentStep={2} maxStep={4}/>
-            <StepHeader title={"Choisissez votre mode"} subtitle={"Définissez la dynamique de votre colocation. Vous pourrez changer plus tard."}/>
+            <StepHeader title={"Choisissez votre mode"}
+                        subtitle={"Définissez la dynamique de votre colocation. Vous pourrez changer plus tard."}/>
             <View style={style.modesContainer}>
                 <TouchableOpacity
                     style={[style.modeContainer, selectedMode === HouseholdMode.TRUST && {backgroundColor: colors.secondary["300"]}]}
@@ -60,16 +61,15 @@ export default function NewHouseholdSecondStep({selectedMode, onSelectMode, onNe
                     </View>
                 </TouchableOpacity>
             </View>
-            <View style={style.bottomContainer}>
-                <NextButton onPress={onNext}/>
-            </View>
-        </>
+            <NextButton onPress={onNext}/>
+        </ScrollView>
     )
 }
 
 const style = StyleSheet.create({
     modesContainer: {
         marginTop: 20,
+        marginBottom: 20,
         gap: 20
     },
     modeContainer: {
@@ -92,7 +92,7 @@ const style = StyleSheet.create({
     },
     modeSubtitle: {
         fontSize: 16,
-        color: colors.neutral["900"],
+        color: colors.neutral["950"],
         marginTop: 5
     },
     modeFooter: {
@@ -109,9 +109,5 @@ const style = StyleSheet.create({
         fontSize: 12,
         color: colors.neutral["900"],
         textTransform: "uppercase"
-    },
-    bottomContainer: {
-        marginTop: 30,
-        alignItems: 'center'
     },
 });

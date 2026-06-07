@@ -1,7 +1,7 @@
-import {View, Text, StyleSheet, TextInput, TouchableOpacity} from 'react-native'
+import {StyleSheet, Text, TextInput, TouchableOpacity, View} from 'react-native'
 import {colors} from "@/constants/colors";
 import {Control, Controller} from "react-hook-form";
-import {Eye, EyeOff, Mail, User, Lock} from "lucide-react-native";
+import {Eye, EyeOff, Lock, Mail, User} from "lucide-react-native";
 import {useState} from "react";
 
 interface RegisterProps {
@@ -28,7 +28,8 @@ export default function Register({control}: RegisterProps) {
                 <Controller control={control} rules={{required: true}} render={({field}) => (
                     <View style={style.inputContainer}>
                         <User size={20} color={colors.neutral["600"]} style={style.inputIcon}/>
-                        <TextInput textContentType="name" style={style.input} placeholder="John Doe" onChangeText={field.onChange} />
+                        <TextInput textContentType="name" style={style.input} placeholder="John Doe"
+                                   onChangeText={field.onChange}/>
                     </View>
                 )} name="name"/>
             </View>
@@ -37,7 +38,8 @@ export default function Register({control}: RegisterProps) {
                 <Controller control={control} rules={{required: true}} render={({field}) => (
                     <View style={style.inputContainer}>
                         <Mail size={20} color={colors.neutral["600"]} style={style.inputIcon}/>
-                        <TextInput textContentType="emailAddress" style={style.input} placeholder="john.doe@cohabit.com" onChangeText={field.onChange} />
+                        <TextInput textContentType="emailAddress" style={style.input} placeholder="john.doe@cohabit.com"
+                                   onChangeText={field.onChange}/>
                     </View>
                 )} name="email"/>
             </View>
@@ -46,7 +48,8 @@ export default function Register({control}: RegisterProps) {
                 <Controller control={control} rules={{required: true}} render={({field}) => (
                     <View style={style.inputContainer}>
                         <Lock size={20} color={colors.neutral["600"]} style={style.inputIcon}/>
-                        <TextInput secureTextEntry={!showPassword} textContentType="newPassword" style={style.input} placeholder="Mot de passe" onChangeText={field.onChange} />
+                        <TextInput secureTextEntry={!showPassword} textContentType="newPassword" style={style.input}
+                                   placeholder="Mot de passe" onChangeText={field.onChange}/>
                         <TouchableOpacity activeOpacity={.8} onPress={() => setShowPassword(!showPassword)}>
                             {showPassword ? (
                                 <EyeOff size={20} color={colors.neutral["600"]} style={style.inputIcon}/>

@@ -1,9 +1,7 @@
 import React from 'react'
 import CurrentStep from "@/components/auth/current-step";
-import {StyleSheet, Text, TextInput, TouchableOpacity, View} from "react-native";
-import {colors} from "@/constants/colors";
-import {Control, Controller} from "react-hook-form";
-import {ArrowRight, Eye, EyeOff, Lock, Mail, User} from "lucide-react-native";
+import {View} from "react-native";
+import {Control} from "react-hook-form";
 import Register from "@/components/auth/register";
 import StepHeader from "@/components/auth/step-header";
 import NextButton from "@/components/auth/next-button";
@@ -26,19 +24,12 @@ interface NewHouseholdThirdStepProps {
 export default function NewHouseholdThirdStep({control, onSubmit}: NewHouseholdThirdStepProps) {
     return (
         <>
-            <CurrentStep currentStep={3} maxStep={4}/>
-            <StepHeader title={"Créez votre compte"} subtitle={"Vous y êtes presque."}/>
-            <Register control={control}/>
-            <View style={style.bottomContainer}>
-                <NextButton onPress={onSubmit}/>
+            <View>
+                <CurrentStep currentStep={3} maxStep={4}/>
+                <StepHeader title={"Créez votre compte"} subtitle={"Vous y êtes presque."}/>
+                <Register control={control}/>
             </View>
+            <NextButton onPress={onSubmit}/>
         </>
     )
 }
-
-const style = StyleSheet.create({
-    bottomContainer: {
-        marginTop: 30,
-        alignItems: 'center'
-    },
-});

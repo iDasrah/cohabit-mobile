@@ -1,7 +1,7 @@
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native'
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native'
 import React from 'react'
 import CurrentStep from "@/components/auth/current-step";
-import {ArrowRight, Copy, UserPlus} from "lucide-react-native";
+import {Copy, UserPlus} from "lucide-react-native";
 import {colors} from "@/constants/colors";
 import * as Clipboard from 'expo-clipboard';
 import NextButton from "@/components/auth/next-button";
@@ -26,7 +26,8 @@ export default function NewHouseholdLastStep({onTerminate, code}: NewHouseholdLa
                     <UserPlus size={48} color={colors.secondary["600"]}/>
                 </View>
                 <Text style={style.title}>Invitez vos colocs</Text>
-                <Text style={style.subtitle}>Partagez ce code unique pour que vos colocataires rejoignent votre foyer en un clic.</Text>
+                <Text style={style.subtitle}>Partagez ce code unique pour que vos colocataires rejoignent votre foyer en
+                    un clic.</Text>
             </View>
             <View style={style.codeContainer}>
                 <Text style={style.codeTitle}>Code d'invitation</Text>

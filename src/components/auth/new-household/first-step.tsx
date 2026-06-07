@@ -1,10 +1,9 @@
-import {StyleSheet, Text, TextInput, TouchableOpacity, View} from 'react-native'
+import {StyleSheet, Text, TextInput, View} from 'react-native'
 import React from 'react'
 import CurrentStep from "../current-step";
 import {colors} from "@/constants/colors";
 import {Control, Controller} from "react-hook-form";
 import {Image} from "expo-image";
-import {ArrowRight} from "lucide-react-native";
 import StepHeader from "@/components/auth/step-header";
 import NextButton from "@/components/auth/next-button";
 
@@ -28,18 +27,23 @@ export default function NewHouseholdFirstStep({control, onNext, canNext}: NewHou
 
     return (
         <>
-            <CurrentStep currentStep={1} maxStep={4}/>
-            <StepHeader title={"Nommez votre foyer"} subtitle={"Donnez un nom unique à votre espace de vie partagé pour commencer à vous organiser."}/>
-            <View style={style.formContainer}>
-                <View>
-                    <Text style={style.formTitle}>Nom du foyer</Text>
-                    <Controller control={control} rules={{required: true}} render={({field}) => (
-                        <TextInput textContentType="name" style={style.input} placeholder="Ex: La Casa de Papel, Appart 402..."
-                                   onChangeText={field.onChange} value={field.value}/>
-                    )} name="householdTitle"/>
+            <View>
+                <CurrentStep currentStep={1} maxStep={4}/>
+                <StepHeader title={"Nommez votre foyer"}
+                            subtitle={"Donnez un nom unique à votre espace de vie partagé pour commencer à vous organiser."}/>
+                <View style={style.formContainer}>
+                    <View>
+                        <Text style={style.formTitle}>Nom du foyer</Text>
+                        <Controller control={control} rules={{required: true}} render={({field}) => (
+                            <TextInput textContentType="name" style={style.input}
+                                       placeholder="Ex: La Casa de Papel, Appart 402..."
+                                       onChangeText={field.onChange} value={field.value}/>
+                        )} name="householdTitle"/>
+                    </View>
+                    <Image source="https://picsum.photos/1280/720" style={style.image}/>
                 </View>
-                <Image source="https://picsum.photos/1280/720" style={style.image}/>
             </View>
+
             <View style={style.bottomContainer}>
                 <NextButton onPress={onNext} canPress={canNext}/>
                 <Text style={style.bottomText}>
@@ -55,7 +59,6 @@ const style = StyleSheet.create({
         backgroundColor: colors.neutral["50"],
         padding: 25,
         borderRadius: 16,
-        marginTop: 20
     },
     formTitle: {
         fontSize: 12,
