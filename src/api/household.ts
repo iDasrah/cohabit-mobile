@@ -1,8 +1,24 @@
-import {Household, HouseholdCreation} from "@/types/household";
+import {Household, HouseholdCreation, InviteCodeCheckResponse} from "@/types/household";
 import {authClient} from "@/lib/auth-client";
 import {HouseholdMember} from "@/types/householdMember";
 
 const API_URL = `${process.env.EXPO_PUBLIC_API_URL}/api/households`;
+
+export async function checkInviteCode(code: string) {
+    try {
+        const response = await fetch(`${API_URL}/invite/check/${code}`);
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || "Failed to check invite code");
+        }
+
+        return await response.json() as InviteCodeCheckResponse;
+    } catch (error) {
+        console.error("Error checking invite code:", error);
+        throw error;
+    }
+}
 
 export async function createHousehold(household: HouseholdCreation) {
     const {data: session} = await authClient.getSession();

@@ -9,7 +9,7 @@ import {z} from "zod";
 import {zodResolver} from "@hookform/resolvers/zod";
 import JoinHouseholdLastStep from "@/components/auth/join-household/last-step";
 import {authClient} from "@/lib/auth-client";
-import {useJoinHousehold} from "@/queries/household";
+import {useCheckInviteCode, useJoinHousehold} from "@/queries/household";
 
 const formSchema = z.object({
     code: z.string().length(6, "Le code doit comporter exactement 6 caractères"),
@@ -23,6 +23,7 @@ type FormData = z.infer<typeof formSchema>;
 export default function JoinHousehold() {
     const router = useRouter();
     const {mutate: joinHousehold} = useJoinHousehold();
+    const {mutate: checkInviteCode, data} = useCheckInviteCode();
     const [currentStep, setCurrentStep] = useState(0);
     const {control, handleSubmit, watch} = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -42,6 +43,14 @@ export default function JoinHousehold() {
         }
     }
 
+    const code = watch("code");
+
+    const handleNextFirstStep = () => {
+        checkInviteCode({code}, {
+            onSuccess: () => setCurrentStep(currentStep + 1)
+        });
+    }
+
     const onSubmit = async (data: FormData) => {
         try {
             await authClient.signUp.email({
@@ -59,7 +68,7 @@ export default function JoinHousehold() {
         }
     }
 
-    const canNextFirstStep = formSchema.pick({code: true}).safeParse({code: watch("code")}).success;
+    const canNextFirstStep = formSchema.pick({code: true}).safeParse({code}).success;
     const canNextLastStep = formSchema.omit({code: true}).safeParse({
         name: watch("name"),
         email: watch("email"),
@@ -67,9 +76,9 @@ export default function JoinHousehold() {
     }).success;
 
     const steps = [
-        <JoinHouseholdFirstStep control={control} onNext={() => setCurrentStep(currentStep + 1)}
+        <JoinHouseholdFirstStep control={control} onNext={handleNextFirstStep}
                                 canNext={canNextFirstStep}/>,
-        <JoinHouseholdLastStep control={control} onSubmit={handleSubmit(onSubmit)} canNext={canNextLastStep}/>
+        <JoinHouseholdLastStep control={control} onSubmit={handleSubmit(onSubmit)} canNext={canNextLastStep} householdName={data?.householdName || ""}/>
     ]
 
     return (

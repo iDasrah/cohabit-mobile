@@ -16,3 +16,7 @@ export type HouseholdCreation = {
     name: string;
     mode?: HouseholdMode;
 }
+
+export type InviteCodeCheckResponse = {
+    householdName: string;
+}

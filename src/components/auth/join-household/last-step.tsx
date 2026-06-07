@@ -9,14 +9,16 @@ interface JoinHouseholdLastStepProps {
     control: any;
     onSubmit: () => void;
     canNext: boolean;
+    householdName: string;
 }
 
-export default function JoinHouseholdLastStep({control, onSubmit, canNext}: JoinHouseholdLastStepProps) {
+export default function JoinHouseholdLastStep({control, onSubmit, canNext, householdName}: JoinHouseholdLastStepProps) {
     return (
         <>
             <View>
                 <CurrentStep currentStep={2} maxStep={2}/>
-                <StepHeader title={"Créez votre compte"} subtitle={"Vous y êtes presque."}/>
+                <StepHeader title={`Rejoindre ${householdName}`}
+                            subtitle={"Créez votre compte pour rejoindre la colocation."}/>
                 <Register control={control}/>
             </View>
             <NextButton onPress={onSubmit} text="Terminer" canPress={canNext}/>
