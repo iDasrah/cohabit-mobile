@@ -4,6 +4,26 @@ import {HouseholdMember} from "@/types/householdMember";
 
 const API_URL = `${process.env.EXPO_PUBLIC_API_URL}/api/households`;
 
+export async function getHouseholdDetails(householdId: string) {
+    const {data: session} = await authClient.getSession();
+    const token = session?.session.token;
+
+    const response = await fetch(`${API_URL}/${householdId}`, {
+        headers: {
+            "Authorization": `Bearer ${token}`,
+        },
+    }).catch((error) => {
+        throw new Error("Une erreur réseau est survenue lors de la récupération des détails de la colocation");
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Une erreur est survenue lors de la récupération des détails de la colocation");
+    }
+
+    return await response.json() as Household;
+}
+
 export async function checkInviteCode(code: string) {
     const response = await fetch(`${API_URL}/invite/check/${code}`).catch((error) => {
         throw new Error("Une erreur réseau est survenue lors de la vérification du code d'invitation");

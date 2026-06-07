@@ -1,7 +1,14 @@
 import {HouseholdCreation} from "@/types/household";
-import {useMutation} from "@tanstack/react-query";
-import {checkInviteCode, createHousehold, joinHousehold} from "@/api/household";
+import {useMutation, useQuery} from "@tanstack/react-query";
+import {checkInviteCode, createHousehold, getHouseholdDetails, joinHousehold} from "@/api/household";
 import {useToastStore} from "@/stores/toast";
+
+export function useGetHouseholdDetails(householdId: string) {
+    return useQuery({
+        queryKey: ["households", householdId],
+        queryFn: async () => getHouseholdDetails(householdId),
+    })
+}
 
 export function useCreateHousehold() {
     return useMutation({
