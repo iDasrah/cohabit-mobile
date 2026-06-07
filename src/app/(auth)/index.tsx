@@ -25,7 +25,7 @@ export default function Welcome() {
                     <UserPlus size={24} color={colors.primary["500"]}/>
                     <Text style={[style.buttonText, {color: colors.primary["500"]}]}>Rejoindre un foyer</Text>
                 </TouchableOpacity>
-                <TouchableOpacity activeOpacity={.5}>
+                <TouchableOpacity activeOpacity={.5} onPress={() => router.push("/(auth)/signin")}>
                     <Text style={{color: colors.neutral["900"]}}>Déjà un compte ? Connecte-toi</Text>
                 </TouchableOpacity>
             </View>

@@ -16,3 +16,28 @@ export function useSignUp() {
         onError: (error) => useToastStore.getState().showToast(error.message, "error"),
     });
 }
+
+export function useSignIn() {
+    return useMutation({
+        mutationFn: async ({email, password}: {
+            email: string,
+            password: string,
+        }) => {
+            const {data, error} = await authClient.signIn.email({
+                email,
+                password,
+            });
+
+            if (error) {
+                if (error.status === 401) {
+                    throw new Error("Email ou mot de passe incorrect");
+                }
+
+                throw new Error(error.message || "Une erreur est survenue lors de la connexion");
+            }
+
+            return data;
+        },
+        onError: (error) => useToastStore.getState().showToast(error.message, "error"),
+    });
+}
