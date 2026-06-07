@@ -8,8 +8,8 @@ import {useForm} from "react-hook-form";
 import {z} from "zod";
 import {zodResolver} from "@hookform/resolvers/zod";
 import JoinHouseholdLastStep from "@/components/auth/join-household/last-step";
-import {authClient} from "@/lib/auth-client";
 import {useCheckInviteCode, useJoinHousehold} from "@/queries/household";
+import {useSignUp} from "@/queries/auth";
 
 const formSchema = z.object({
     code: z.string().length(6, "Le code doit comporter exactement 6 caractères"),
@@ -24,6 +24,7 @@ export default function JoinHousehold() {
     const router = useRouter();
     const {mutate: joinHousehold} = useJoinHousehold();
     const {mutate: checkInviteCode, data} = useCheckInviteCode();
+    const {mutateAsync: signUp} = useSignUp();
     const [currentStep, setCurrentStep] = useState(0);
     const {control, handleSubmit, watch} = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -52,8 +53,7 @@ export default function JoinHousehold() {
     }
 
     const onSubmit = async (data: FormData) => {
-        try {
-            await authClient.signUp.email({
+            await signUp({
                 email: data.email,
                 password: data.password,
                 name: data.name,
@@ -63,9 +63,6 @@ export default function JoinHousehold() {
             }, {
                 onSuccess: () => router.push("/(app)/(tabs)")
             });
-        } catch (error) {
-            router.back();
-        }
     }
 
     const canNextFirstStep = formSchema.pick({code: true}).safeParse({code}).success;

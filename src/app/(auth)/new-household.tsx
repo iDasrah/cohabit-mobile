@@ -10,9 +10,9 @@ import NewHouseholdSecondStep from "@/components/auth/new-household/second-step"
 import {HouseholdMode} from "@/types/household";
 import NewHouseholdThirdStep from "@/components/auth/new-household/third-step";
 import NewHouseholdLastStep from "@/components/auth/new-household/last-step";
-import {authClient} from "@/lib/auth-client";
 import {useCreateHousehold} from "@/queries/household";
 import BackHeader from "@/components/auth/back-header";
+import {useSignUp} from "@/queries/auth";
 
 const formSchema = z.object({
     householdTitle: z.string().min(3, "Le nom du foyer doit comporter au moins 3 caractères"),
@@ -28,6 +28,7 @@ export default function NewHousehold() {
     const [currentStep, setCurrentStep] = useState(0);
     const [selectedMode, setSelectedMode] = useState<HouseholdMode>(HouseholdMode.TRUST);
     const {mutate: createHousehold, data: newHousehold} = useCreateHousehold();
+    const {mutateAsync: signUp} = useSignUp();
 
     const {control, handleSubmit, watch} = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -40,23 +41,19 @@ export default function NewHousehold() {
     });
 
     const onSubmit = async (data: FormData) => {
-        try {
-            await authClient.signUp.email({
-                email: data.email,
-                password: data.password,
-                name: data.name,
-            });
-            createHousehold({
-                household: {
-                    name: data.householdTitle,
-                    mode: selectedMode
-                },
-            }, {
-                onSuccess: () => setCurrentStep(3)
-            });
-        } catch (error) {
-            router.back();
-        }
+        await signUp({
+            email: data.email,
+            password: data.password,
+            name: data.name,
+        });
+        createHousehold({
+            household: {
+                name: data.householdTitle,
+                mode: selectedMode
+            },
+        }, {
+            onSuccess: () => setCurrentStep(3)
+        });
     }
 
     const canNextFirstStep = formSchema.pick({householdTitle: true}).safeParse({householdTitle: watch("householdTitle")}).success;
