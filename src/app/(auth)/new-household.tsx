@@ -18,7 +18,7 @@ const formSchema = z.object({
     householdTitle: z.string().min(3, "Le nom du foyer doit comporter au moins 3 caractères"),
     name: z.string().min(3, "Le nom doit comporter au moins 3 caractères"),
     email: z.email("Veuillez entrer une adresse email valide"),
-    password: z.string().min(8, "Le mot de passe doit comporter au moins 6 caractères")
+    password: z.string().min(8, "Le mot de passe doit comporter au moins 8 caractères")
 });
 
 type FormData = z.infer<typeof formSchema>;
