@@ -2,6 +2,7 @@ import {Stack} from "expo-router";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {colors} from "@/constants/colors";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import ToastManager from "@/components/toast/toast-manager";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ export default function RootLayout() {
                         />
                     </Stack.Protected>
                 </Stack>
+                <ToastManager />
             </QueryClientProvider>
         </SafeAreaView>
     );
