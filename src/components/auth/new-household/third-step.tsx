@@ -19,9 +19,10 @@ interface NewHouseholdThirdStepProps {
         password: string
     }>;
     onSubmit: () => void;
+    canNext: boolean;
 }
 
-export default function NewHouseholdThirdStep({control, onSubmit}: NewHouseholdThirdStepProps) {
+export default function NewHouseholdThirdStep({control, onSubmit, canNext}: NewHouseholdThirdStepProps) {
     return (
         <>
             <View>
@@ -29,7 +30,7 @@ export default function NewHouseholdThirdStep({control, onSubmit}: NewHouseholdT
                 <StepHeader title={"Créez votre compte"} subtitle={"Vous y êtes presque."}/>
                 <Register control={control}/>
             </View>
-            <NextButton onPress={onSubmit}/>
+            <NextButton onPress={onSubmit} canPress={canNext}/>
         </>
     )
 }

@@ -24,7 +24,7 @@ export default function JoinHousehold() {
     const router = useRouter();
     const {mutate: joinHousehold} = useJoinHousehold();
     const [currentStep, setCurrentStep] = useState(0);
-    const {control, handleSubmit, formState} = useForm<FormData>({
+    const {control, handleSubmit, watch} = useForm<FormData>({
         resolver: zodResolver(formSchema),
         defaultValues: {
             code: '',
@@ -59,9 +59,17 @@ export default function JoinHousehold() {
         }
     }
 
+    const canNextFirstStep = formSchema.pick({code: true}).safeParse({code: watch("code")}).success;
+    const canNextLastStep = formSchema.omit({code: true}).safeParse({
+        name: watch("name"),
+        email: watch("email"),
+        password: watch("password")
+    }).success;
+
     const steps = [
-        <JoinHouseholdFirstStep control={control} onNext={() => setCurrentStep(currentStep + 1)}/>,
-        <JoinHouseholdLastStep control={control} onSubmit={handleSubmit(onSubmit)}/>
+        <JoinHouseholdFirstStep control={control} onNext={() => setCurrentStep(currentStep + 1)}
+                                canNext={canNextFirstStep}/>,
+        <JoinHouseholdLastStep control={control} onSubmit={handleSubmit(onSubmit)} canNext={canNextLastStep}/>
     ]
 
     return (

@@ -29,7 +29,7 @@ export default function NewHousehold() {
     const [selectedMode, setSelectedMode] = useState<HouseholdMode>(HouseholdMode.TRUST);
     const {mutate: createHousehold, data: newHousehold} = useCreateHousehold();
 
-    const {control, handleSubmit, formState} = useForm<FormData>({
+    const {control, handleSubmit, watch} = useForm<FormData>({
         resolver: zodResolver(formSchema),
         defaultValues: {
             householdTitle: '',
@@ -59,12 +59,19 @@ export default function NewHousehold() {
         }
     }
 
+    const canNextFirstStep = formSchema.pick({householdTitle: true}).safeParse({householdTitle: watch("householdTitle")}).success;
+    const canNextThirdStep = formSchema.omit({householdTitle: true}).safeParse({
+        name: watch("name"),
+        email: watch("email"),
+        password: watch("password")
+    }).success;
+
     const steps = [
         <NewHouseholdFirstStep control={control} onNext={() => setCurrentStep(1)}
-                               canNext={formState.dirtyFields.householdTitle ?? false}/>,
+                               canNext={canNextFirstStep}/>,
         <NewHouseholdSecondStep selectedMode={selectedMode} onSelectMode={setSelectedMode}
                                 onNext={() => setCurrentStep(2)}/>,
-        <NewHouseholdThirdStep control={control} onSubmit={handleSubmit(onSubmit)}/>,
+        <NewHouseholdThirdStep control={control} onSubmit={handleSubmit(onSubmit)} canNext={canNextThirdStep}/>,
         <NewHouseholdLastStep code={newHousehold?.inviteCode} onTerminate={() => router.push('/(app)/(tabs)')}/>
     ];
 

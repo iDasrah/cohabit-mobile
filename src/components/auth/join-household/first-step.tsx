@@ -9,11 +9,10 @@ import {useWatch} from "react-hook-form";
 interface JoinHouseholdFirstStepProps {
     control: any;
     onNext: () => void;
+    canNext: boolean;
 }
 
-export default function JoinHouseholdFirstStep({control, onNext}: JoinHouseholdFirstStepProps) {
-    const code: string = useWatch({name: "code", control});
-
+export default function JoinHouseholdFirstStep({control, onNext, canNext}: JoinHouseholdFirstStepProps) {
     return (
         <>
             <View>
@@ -22,7 +21,7 @@ export default function JoinHouseholdFirstStep({control, onNext}: JoinHouseholdF
                             subtitle="Saisissez le code à 6 caractères partagé par vos colocataires pour rejoindre votre nouvel espace de vie."/>
                 <CodeContainer control={control}/>
             </View>
-            <NextButton onPress={onNext} canPress={code.length === 6}/>
+            <NextButton onPress={onNext} canPress={canNext}/>
         </>
     )
 }

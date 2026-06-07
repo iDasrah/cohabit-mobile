@@ -8,9 +8,10 @@ import NextButton from "@/components/auth/next-button";
 interface JoinHouseholdLastStepProps {
     control: any;
     onSubmit: () => void;
+    canNext: boolean;
 }
 
-export default function JoinHouseholdLastStep({control, onSubmit}: JoinHouseholdLastStepProps) {
+export default function JoinHouseholdLastStep({control, onSubmit, canNext}: JoinHouseholdLastStepProps) {
     return (
         <>
             <View>
@@ -18,7 +19,7 @@ export default function JoinHouseholdLastStep({control, onSubmit}: JoinHousehold
                 <StepHeader title={"Créez votre compte"} subtitle={"Vous y êtes presque."}/>
                 <Register control={control}/>
             </View>
-            <NextButton onPress={onSubmit} text="Terminer"/>
+            <NextButton onPress={onSubmit} text="Terminer" canPress={canNext}/>
         </>
     )
 }
