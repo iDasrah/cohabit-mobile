@@ -1,4 +1,4 @@
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native'
+import {StyleSheet, Text, TouchableOpacity} from 'react-native'
 import React from 'react'
 import {colors} from "@/constants/colors";
 import {ArrowRight} from "lucide-react-native";
@@ -11,8 +11,9 @@ interface NextButtonProps {
 
 export default function NextButton({onPress, canPress = true, text = "Suivant"}: NextButtonProps) {
     return (
-        <TouchableOpacity style={[style.container, canPress ? {backgroundColor: colors.primary["500"]} : {backgroundColor: colors.neutral["600"]}]}
-                          activeOpacity={.8} onPress={onPress}>
+        <TouchableOpacity
+            style={[style.container, canPress ? {backgroundColor: colors.primary["500"]} : {backgroundColor: colors.neutral["600"]}]}
+            activeOpacity={.8} onPress={onPress}>
             <Text style={style.text}>{text}</Text>
             <ArrowRight size={24} color="white"/>
         </TouchableOpacity>

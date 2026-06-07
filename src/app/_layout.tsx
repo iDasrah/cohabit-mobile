@@ -11,19 +11,19 @@ export default function RootLayout() {
     return (
         <SafeAreaView style={{flex: 1, backgroundColor: colors.neutral["500"]}}>
             <QueryClientProvider client={queryClient}>
-            <Stack screenOptions={{headerShown: false}}>
-                <Stack.Protected guard={!isLoggedIn}>
-                    <Stack.Screen name="(auth)"/>
-                </Stack.Protected>
-                <Stack.Protected guard={isLoggedIn}>
-                    <Stack.Screen
-                        name="(app)/(tabs)"
-                        options={{
-                            headerShown: false,
-                        }}
-                    />
-                </Stack.Protected>
-            </Stack>
+                <Stack screenOptions={{headerShown: false}}>
+                    <Stack.Protected guard={!isLoggedIn}>
+                        <Stack.Screen name="(auth)"/>
+                    </Stack.Protected>
+                    <Stack.Protected guard={isLoggedIn}>
+                        <Stack.Screen
+                            name="(app)/(tabs)"
+                            options={{
+                                headerShown: false,
+                            }}
+                        />
+                    </Stack.Protected>
+                </Stack>
             </QueryClientProvider>
         </SafeAreaView>
     );

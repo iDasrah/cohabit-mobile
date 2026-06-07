@@ -1,4 +1,4 @@
-import {ScrollView, StyleSheet, View} from 'react-native'
+import {StyleSheet, View} from 'react-native'
 import React, {useState} from 'react'
 import {colors} from "@/constants/colors";
 import NewHouseholdFirstStep from "@/components/auth/new-household/first-step";
@@ -27,7 +27,7 @@ export default function NewHousehold() {
     const router = useRouter();
     const [currentStep, setCurrentStep] = useState(0);
     const [selectedMode, setSelectedMode] = useState<HouseholdMode>(HouseholdMode.TRUST);
-    const { mutate: createHousehold, data: newHousehold } = useCreateHousehold();
+    const {mutate: createHousehold, data: newHousehold} = useCreateHousehold();
 
     const {control, handleSubmit, formState} = useForm<FormData>({
         resolver: zodResolver(formSchema),
@@ -60,11 +60,12 @@ export default function NewHousehold() {
     }
 
     const steps = [
-        <NewHouseholdFirstStep control={control} onNext={() => setCurrentStep(1)} canNext={formState.dirtyFields.householdTitle ?? false}/>,
+        <NewHouseholdFirstStep control={control} onNext={() => setCurrentStep(1)}
+                               canNext={formState.dirtyFields.householdTitle ?? false}/>,
         <NewHouseholdSecondStep selectedMode={selectedMode} onSelectMode={setSelectedMode}
                                 onNext={() => setCurrentStep(2)}/>,
-        <NewHouseholdThirdStep control={control} onSubmit={handleSubmit(onSubmit)} />,
-        <NewHouseholdLastStep code={newHousehold?.inviteCode} onTerminate={() => router.push('/(app)/(tabs)')} />
+        <NewHouseholdThirdStep control={control} onSubmit={handleSubmit(onSubmit)}/>,
+        <NewHouseholdLastStep code={newHousehold?.inviteCode} onTerminate={() => router.push('/(app)/(tabs)')}/>
     ];
 
     const handleBack = () => {
@@ -78,9 +79,9 @@ export default function NewHousehold() {
     return (
         <View style={style.container}>
             <BackHeader onBack={handleBack} text={"Création d'un foyer"}/>
-            <ScrollView style={style.stepContainer}>
+            <View style={style.stepContainer}>
                 {steps[currentStep]}
-            </ScrollView>
+            </View>
         </View>
     )
 }
@@ -92,6 +93,7 @@ const style = StyleSheet.create({
     },
     stepContainer: {
         flex: 1,
-        padding: 20
+        padding: 20,
+        justifyContent: "space-between"
     }
 });

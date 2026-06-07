@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet} from 'react-native'
+import {StyleSheet, Text, View} from 'react-native'
 import React from 'react'
 import {colors} from "@/constants/colors";
 
@@ -18,7 +18,8 @@ export default function StepHeader({title, subtitle}: StepHeaderProps) {
 
 const style = StyleSheet.create({
     container: {
-        gap: 10
+        gap: 10,
+        marginBottom: 20
     },
     title: {
         fontSize: 28,
