@@ -1,20 +1,48 @@
 import {StyleSheet, Text, View} from "react-native";
 import {colors} from "@/constants/colors";
 import {Image} from "expo-image";
-import {BadgeCheck} from "lucide-react-native";
+import {BadgeCheck, ShieldCheck} from "lucide-react-native";
+import {HouseholdMode} from "@/types/household";
+import AvatarPlaceholder from "@/components/avatar-placeholder";
+import {authClient} from "@/lib/auth-client";
+import {useGetHouseholdDetails} from "@/queries/household";
 
 export default function Header() {
-    const avatar = "https://i.pravatar.cc/300";
+    const {data: session} = authClient.useSession();
+    // const {data: household} = useGetHouseholdDetails();
+
+    const mode = HouseholdMode.TRUST;
+    const modeBadge = mode === HouseholdMode.TRUST ? {
+        backgroundColor: colors.secondary["100"],
+        borderColor: colors.secondary["500"],
+        label: "Mode Confiance",
+        icon: <BadgeCheck color={colors.secondary["100"]} fill={colors.secondary["500"]}/>
+    } : {
+        backgroundColor: colors.primary["100"],
+        borderColor: colors.primary["500"],
+        label: "Mode Rigueur",
+        icon: <ShieldCheck color={colors.primary["100"]} fill={colors.primary["500"]}/>
+    };
 
     return (
         <View style={style.container}>
             <View style={style.group}>
-                <Image source={avatar} style={style.avatar}/>
+                {session?.user.image ? (
+                    <Image source={session.user.image} style={style.avatar}/>
+                ) : (
+                    <View style={style.avatar}>
+                        <AvatarPlaceholder initials={session?.user.name[0] || ""} backgroundColor={colors.neutral["600"]} />
+                    </View>
+                )}
                 <Text style={style.appLogo}>Cohabit</Text>
             </View>
-            <View style={[style.group, {gap: 4}, style.modeBadge]}>
-                <BadgeCheck color={colors.secondary["100"]} fill={colors.secondary["500"]}/>
-                <Text style={style.badgeLabel}>Mode Confiance</Text>
+            <View style={[style.group, {
+                gap: 4,
+                backgroundColor: modeBadge.backgroundColor,
+                borderColor: modeBadge.borderColor
+            }, style.modeBadge]}>
+                {modeBadge.icon}
+                <Text style={[style.badgeLabel, {color: modeBadge.borderColor}]}>{modeBadge.label}</Text>
             </View>
         </View>
     );
@@ -56,16 +84,13 @@ const style = StyleSheet.create({
         borderColor: colors.primary["500"],
     },
     modeBadge: {
-        backgroundColor: colors.secondary["100"],
         paddingVertical: 4,
         paddingHorizontal: 8,
         borderRadius: 25,
         borderWidth: 1,
-        borderColor: colors.secondary["500"],
     },
     badgeLabel: {
         fontSize: 12,
         fontWeight: "600",
-        color: colors.secondary["500"],
     }
 });
